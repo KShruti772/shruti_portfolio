@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #05030a;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: #05030a;
+  color: #fff;
+}
+
+::selection {
+  background: rgba(46, 233, 255, 0.32);
+  color: #fff;
+}
+
+@layer components {
+  .section-shell {
+    @apply relative py-20 sm:py-24 lg:py-28;
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-white/[0.065] shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_24px_80px_rgba(0,0,0,.38)] backdrop-blur-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-[linear-gradient(110deg,#e0fbff_0%,#2ee9ff_30%,#a855f7_68%,#fff_100%)] bg-[length:220%_auto] bg-clip-text text-transparent animate-shimmer;
+  }
+
+  .nav-link {
+    @apply rounded-full px-4 py-2 text-sm font-semibold text-white/65 transition hover:bg-white/10 hover:text-cyan-100;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-12 items-center gap-2 rounded-full border border-cyan-200/40 bg-cyan-300 px-6 py-3 text-sm font-black text-black shadow-[0_0_34px_rgba(46,233,255,.36)] transition duration-300 hover:-translate-y-1 hover:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-black;
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-bold text-white/90 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-violet-300/50 hover:bg-violet-300/10 focus:outline-none focus:ring-2 focus:ring-violet-300 focus:ring-offset-2 focus:ring-offset-black;
+  }
+
+  .small-button {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white/80 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100;
+  }
+
+  .icon-button {
+    @apply grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/10 text-white transition hover:border-cyan-300/40 hover:bg-cyan-300/10;
+  }
+
+  .profile-frame {
+    @apply aspect-[4/5] border border-white/15 bg-white/10 shadow-[0_0_70px_rgba(168,85,247,.24),inset_0_1px_0_rgba(255,255,255,.1)];
+  }
+
+  .floating-chip {
+    @apply absolute rounded-2xl border border-cyan-300/25 bg-black/60 px-4 py-3 text-sm font-black text-cyan-100 shadow-glow backdrop-blur-xl;
+  }
+
+  .contact-link {
+    @apply flex min-h-12 items-center gap-3 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-bold text-white/75 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100;
+  }
+
+  .contact-card {
+    @apply flex min-h-24 items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.065] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_18px_52px_rgba(0,0,0,.28)] backdrop-blur-xl transition duration-300 hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:shadow-[0_0_40px_rgba(46,233,255,.18)];
+  }
+
+  .contact-icon {
+    @apply grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-black shadow-[0_0_28px_rgba(46,233,255,.22)] transition duration-300 group-hover:scale-110 group-hover:shadow-[0_0_36px_rgba(168,85,247,.28)];
+  }
+
+  .project-card {
+    @apply relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.065] shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_26px_80px_rgba(0,0,0,.36)] backdrop-blur-2xl transition duration-500 hover:border-cyan-300/40 hover:shadow-[0_0_58px_rgba(46,233,255,.18),0_26px_80px_rgba(0,0,0,.42)];
+    perspective: 1200px;
+  }
+
+  .project-button {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-black text-white/90 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-100;
+  }
+
+  .project-button-live {
+    @apply border-cyan-300/40 bg-cyan-300 text-black shadow-[0_0_30px_rgba(46,233,255,.28)] hover:bg-white hover:text-black;
+  }
+
+  .field-label {
+    @apply block text-sm font-bold text-white/70;
+  }
+
+  .field-input {
+    @apply mt-2 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-base text-white outline-none transition placeholder:text-white/30 focus:border-cyan-300/50 focus:bg-black/40 focus:ring-2 focus:ring-cyan-300/20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
