@@ -93,6 +93,18 @@ body {
     perspective: 1200px;
   }
 
+  .project-card-collab {
+    @apply border-teal-200/30 bg-[linear-gradient(145deg,rgba(20,184,166,.12),rgba(14,165,233,.07),rgba(168,85,247,.1))] shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_0_58px_rgba(45,212,191,.14),0_26px_80px_rgba(0,0,0,.4)] hover:border-teal-200/60 hover:shadow-[0_0_70px_rgba(45,212,191,.24),0_0_40px_rgba(168,85,247,.16),0_26px_80px_rgba(0,0,0,.46)];
+  }
+
+  .collaboration-glow-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-teal-100/40 bg-teal-300/[0.18] px-3 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-teal-50;
+  }
+
+  .collaboration-small-badge {
+    @apply inline-flex items-center rounded-full border border-sky-100/25 bg-sky-300/[0.12] px-3 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-sky-50/90;
+  }
+
   .project-button {
     @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-black text-white/90 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-100;
   }

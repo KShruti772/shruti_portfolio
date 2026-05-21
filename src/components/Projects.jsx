@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Filter, Github, Sparkles } from 'lucide-react';
+import { Code2, ExternalLink, Filter, Github, Sparkles, UsersRound } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import Section from './Section';
 import { projects } from '../data/portfolio';
 
-const filters = ['All', 'AI/ML', 'Web Apps', 'Data Science', 'Social Impact'];
+const filters = ['All', 'AI/ML', 'Web Apps', 'Data Science', 'Social Impact', 'Team Project'];
 
 const projectStats = [
   { value: '6', label: 'Projects Built' },
@@ -48,6 +48,7 @@ function ContributionGrid() {
 
 function ProjectBanner({ project, featured = false }) {
   const Icon = project.icon;
+  const isCollaborative = project.collaboration;
 
   return (
     <div className={`relative overflow-hidden bg-gradient-to-br ${project.gradient} ${featured ? 'h-60' : 'h-48'}`}>
@@ -65,8 +66,20 @@ function ProjectBanner({ project, featured = false }) {
       >
         <Icon size={featured ? 42 : 34} />
       </motion.div>
+      {isCollaborative && (
+        <motion.div
+          aria-hidden="true"
+          animate={{ y: [0, -8, 0], scale: [1, 1.08, 1] }}
+          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-2xl border border-white/35 bg-black/30 text-white shadow-[0_0_34px_rgba(45,212,191,.32)] backdrop-blur-xl"
+        >
+          <UsersRound size={24} />
+        </motion.div>
+      )}
       <div className="absolute bottom-6 right-6 text-right">
-        <p className="text-xs font-black uppercase tracking-[0.28em] text-white/70">Project Banner</p>
+        <p className="text-xs font-black uppercase tracking-[0.28em] text-white/70">
+          {project.collaborationType || 'Project Banner'}
+        </p>
         <p className="mt-1 text-lg font-black text-white">{project.title}</p>
       </div>
       {project.featured && (
@@ -80,6 +93,7 @@ function ProjectBanner({ project, featured = false }) {
 }
 
 function ProjectCard({ project, index, featured = false }) {
+  const isCollaborative = project.collaboration;
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), {
@@ -111,23 +125,75 @@ function ProjectCard({ project, index, featured = false }) {
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onMouseMove={handleMouseMove}
       onMouseLeave={resetTilt}
-      className={`project-card group ${featured ? 'lg:min-h-[38rem]' : 'min-h-[33rem]'}`}
+      whileHover={{ y: -8 }}
+      className={`project-card group ${isCollaborative ? 'project-card-collab' : ''} ${featured ? 'lg:min-h-[38rem]' : 'min-h-[33rem]'}`}
     >
-      <div className="absolute inset-0 rounded-[1.5rem] bg-gradient-to-br from-cyan-300/0 via-cyan-300/0 to-violet-400/0 opacity-0 transition duration-500 group-hover:from-cyan-300/10 group-hover:to-violet-400/10 group-hover:opacity-100" />
+      <div
+        className={`absolute inset-0 rounded-[1.5rem] bg-gradient-to-br opacity-0 transition duration-500 ${
+          isCollaborative
+            ? 'from-teal-300/0 via-sky-300/0 to-violet-400/0 group-hover:from-teal-300/15 group-hover:via-sky-300/10 group-hover:to-violet-400/15 group-hover:opacity-100'
+            : 'from-cyan-300/0 via-cyan-300/0 to-violet-400/0 group-hover:from-cyan-300/10 group-hover:to-violet-400/10 group-hover:opacity-100'
+        }`}
+      />
       <div className="relative flex h-full flex-col overflow-hidden rounded-[1.45rem]" style={{ transform: 'translateZ(34px)' }}>
         <ProjectBanner project={project} featured={featured} />
 
         <div className="flex flex-1 flex-col p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-100/75">
                 {project.category}
               </p>
               <h3 className="mt-3 text-2xl font-black text-white sm:text-3xl">{project.title}</h3>
             </div>
+            <span
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-black uppercase tracking-[0.14em] ${
+                isCollaborative
+                  ? 'border-teal-200/40 bg-teal-300/15 text-teal-50 shadow-[0_0_26px_rgba(45,212,191,.22)]'
+                  : 'border-white/10 bg-white/10 text-white/55'
+              }`}
+            >
+              {isCollaborative && <UsersRound size={14} />}
+              {project.projectType || 'Solo Project'}
+            </span>
           </div>
 
+          {isCollaborative && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.collaborationBadges.map((badge, badgeIndex) => (
+                <motion.span
+                  key={badge}
+                  animate={badgeIndex === 0 ? { boxShadow: ['0 0 14px rgba(45,212,191,.16)', '0 0 30px rgba(45,212,191,.36)', '0 0 14px rgba(45,212,191,.16)'] } : undefined}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                  className={badgeIndex === 0 ? 'collaboration-glow-badge' : 'collaboration-small-badge'}
+                >
+                  {badgeIndex === 0 && <Sparkles size={14} />}
+                  {badge}
+                </motion.span>
+              ))}
+            </div>
+          )}
+
           <p className="mt-4 flex-1 text-sm leading-7 text-white/60">{project.description}</p>
+
+          {isCollaborative && (
+            <div className="mt-5 rounded-2xl border border-teal-200/15 bg-black/25 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.06)]">
+              <div className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-[0.22em] text-teal-100/80">
+                <UsersRound size={15} />
+                My Contributions
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {project.contributions.map((contribution) => (
+                  <span
+                    key={contribution}
+                    className="rounded-xl border border-white/10 bg-white/[0.07] px-3 py-2 text-xs font-bold text-white/72"
+                  >
+                    {contribution}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="mt-5 flex flex-wrap gap-2">
             {project.stack.map((tag) => (
@@ -139,9 +205,15 @@ function ProjectCard({ project, index, featured = false }) {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={project.github} target="_blank" rel="noreferrer" className="project-button">
-              <Github size={17} />
-              View Source Code
+              {isCollaborative ? <Github size={17} /> : <Code2 size={17} />}
+              {isCollaborative ? 'GitHub' : 'View Source Code'}
             </a>
+            {isCollaborative && (
+              <a href={project.github} target="_blank" rel="noreferrer" className="project-button">
+                <Code2 size={17} />
+                View Source Code
+              </a>
+            )}
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noreferrer" className="project-button project-button-live">
                 <ExternalLink size={17} />
@@ -151,6 +223,11 @@ function ProjectCard({ project, index, featured = false }) {
           </div>
         </div>
       </div>
+      {isCollaborative && (
+        <div className="pointer-events-none absolute left-1/2 top-4 z-20 -translate-x-1/2 rounded-full border border-teal-200/30 bg-black/80 px-4 py-2 text-xs font-bold text-teal-50 opacity-0 shadow-[0_0_30px_rgba(45,212,191,.24)] backdrop-blur-xl transition duration-300 group-hover:opacity-100">
+          {project.hoverNote}
+        </div>
+      )}
     </motion.article>
   );
 }
